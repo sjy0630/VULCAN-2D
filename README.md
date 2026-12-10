@@ -1,7 +1,46 @@
 # VULCAN-2D
 
-历次模型改动、物理解释、误差与原始曲线见 [模型探索记录](docs/model-exploration/README.md)，更新至 2026-11-25。
+历次模型改动、物理解释、误差与原始曲线见 [模型探索记录](docs/model-exploration/README.md)，更新至 **2026-12-10**。
 每次模型更新按[迭代协议](docs/model-exploration/PROTOCOL.md)归档，并使用[记录模板](docs/model-exploration/ITERATION_TEMPLATE.md)。
+
+## 2026-12-10 最新进展与交接说明（`v5.1` → `v6.0`）
+
+本轮基于 `v5.0`（`2026-12-07-01` 时间域模型）完成了两次归档迭代，主线已升级至 **`UnifiedCompactV60` + `HierarchicalVariabilityV60`（`v6.0`，12 共享材料参数，路线 A 去补丁第一性原理统一模型）**：
+
+- **迭代 `2026-12-08-01`（`v5.1` 过渡诊断基线）**：冻结 `v5.0` 参数下验证裸 `1M` 多通道金属塞接触扩展区焦耳热与高反偏平衡（[记录](docs/model-exploration/iterations/2026-12-08-01-裸1M金属塞缩颈焦耳热与高反偏缺陷平衡RESET去程打磨/README.md)），裸 `1M` 闭环 `SET→RESET` 首破 `1.0` 至 `0.984 dec`。
+- **迭代 `2026-12-09-01`（`v6.0` 论文主线候选，推荐直接接手）**：彻底删除 `10` 次方 `sinter_gate`、正反偏双热阻、`12 MK/W` 尖峰与 `m_core` 补丁，正反偏统一单一薄膜并联热阻 $R_{\text{th}}(G)$、负载线自限 Eyring 生长与有界 Mott–Cabrera 配位溶解势垒（[完整说明与评分](docs/model-exploration/iterations/2026-12-09-01-去补丁化统一第一性原理紧凑模型v6.0/README.md)）：
+  - **严格零泄漏标定**：仅在 `Bare 1M [:14]` + `0.9 V [:70]` + `1.3 V [:70]`（仅 2 档栅压）上拟合 12 参数，全部位于物理区间内部（`37.8%–58.1%` 零触边）。
+  - **跨栅压与独立器件**：零样本 `1.1 V Fig. 2c`（`1.00 V/s`）`RESET` 去程砍半至 **`0.379 dec`**（`Full-Loop = 0.313 dec`）；`1.3 V` 消除 `-0.75 V` 热断崖，全量去程 `p15–p85` 覆盖率由 `9.1%/14.4%` 跃升至 **`60.9%/68.0%`**；`0.9 V` 留出回程覆盖率 **`71.7%`**；裸 `1M` 留出 `SET = 0.805 dec`（历史最佳）、闭环 `0.984 dec`。
+  - **完整 7 档 `IV41` + 15 颗阵列器件（2,152 对）100% 零样本复核**：15 器件零样本 `Full-Loop` 中位 **`0.474 dec`**（与 `v5.0` 持平、较 `v4.4` 降 `53.7%`）、`RESET` 中位 **`0.792 dec`**（较 `v4.4` 降 `58.0%`）；**D2D+C2C 蒙特卡洛 `RESET` 覆盖率由 `v5.0` 的 `57.2%` 跃升至 `66.1%`**（整环 `79.5%`）；7 档合并 `SET/RESET = 0.206 / 1.014 dec`（未见 `1.5 V` 盲推 `0.660 dec`）。
+
+### 拉取后快速验证与接手入口
+
+- **核心模型代码**：[`analysis/unified_compact_v60.py`](analysis/unified_compact_v60.py)（参数快照位于 [`iteration_2026_12_09_01_results.json`](docs/model-exploration/iterations/2026-12-09-01-去补丁化统一第一性原理紧凑模型v6.0/iteration_2026_12_09_01_results.json)）
+- **演示 / 顶刊风格成品图（7 张 300 DPI）**：[`docs/model-exploration/iterations/2026-12-09-01-去补丁化统一第一性原理紧凑模型v6.0/final_ppt_figures/`](docs/model-exploration/iterations/2026-12-09-01-去补丁化统一第一性原理紧凑模型v6.0/final_ppt_figures/)
+
+```bash
+# 1) 跑全部单元测试（v4.2–v6.0，应全部 36/36 OK）
+MPLCONFIGDIR=/tmp/vulcan-mpl OPENBLAS_NUM_THREADS=1 \
+  python3 -m unittest discover -s tests -p 'test_unified_compact_v*.py' -v
+
+# 2) 用仓库内 8 份工作簿复现 v6.0 基准与物理机制图
+MPLCONFIGDIR=/tmp/vulcan-mpl OPENBLAS_NUM_THREADS=1 \
+  python3 analysis/run_iteration_2026_12_09_01.py
+
+# 3) （需本地原始大表）复现完整 7 档 IV41 + 15 颗阵列器件全量盲测与图 4/5
+MPLCONFIGDIR=/tmp/vulcan-mpl OPENBLAS_NUM_THREADS=1 \
+  python3 analysis/eval_v60_full_iv41_and_15cells.py --workbook /path/to/不同栅压_原始曲线数据.xlsx
+
+# 4) 重新生成顶刊风格 PPT 图 1–3
+MPLCONFIGDIR=/tmp/vulcan-mpl OPENBLAS_NUM_THREADS=1 \
+  python3 analysis/make_final_ppt_figures.py
+```
+
+- **建议下一步接手方向**：
+  1. 若希望继续微调 7 档 `IV41` 精度，可在严格保持 12 参去补丁结构下，用 `IV41 0.9–1.3 V` 五档前 70%（与 `v5.0` 同训练口径，保留 `1.4/1.5 V` 与 15 器件 100% 盲测）做一次对照标定；
+  2. 补测不同脉宽 / 零偏停留时间数据以验证时间域动力学外推，并将 `UnifiedCompactV60` 接入 `vulcan2d/` 桌面交互引擎或 SPICE 阵列仿真。
+
+---
 
 最新研究代码与复现范围见 [2026-09-21 同步说明](docs/RESEARCH_SYNC_2026-09-21.md)。
 当前工作转向测量背景与独立可重复性核实；微观机制尚未闭合。

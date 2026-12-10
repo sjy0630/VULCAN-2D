@@ -1,0 +1,1555 @@
+{
+  "iteration": "2026-12-09-01",
+  "version": "v6.0 (UnifiedCompactV60 + HierarchicalVariabilityV60, Route A De-Patched First-Principles)",
+  "protocol": "12-parameter de-patched unified physical time-domain compact model (DT_B1500A_STEP_S = 0.020 s/pt). Deletes v4.8-v5.0's 10th-power sinter_gate switch, polarity-asymmetric rth_set != rth_rst, 12 MK/W thermal_r singularity, and m_core bump. Calibrated strictly on training splits ONLY: Bare 1M [:14], 1T1M 0.9 V [:70], and 1T1M 1.3 V [:70]. Zero held-out leakage; all 50 pairs of 1.1 V Fig. 2c (1.00 V/s, -1.70 V) evaluated 100% zero-shot.",
+  "parameter_count": 12,
+  "parameters": {
+    "R_contact_ohm": 59.94976089261649,
+    "beta0_per_V": 7.601975277490752,
+    "beta_fil_per_V": 1.250568265960441,
+    "G_cap_S": 5.398099999568736e-09,
+    "p_vrst_exp": 2.3848060110979454,
+    "v_crit_set_V": 1.6435075117162163,
+    "s_set_per_V": 14.989258444963475,
+    "v_crit_rst_V": 0.5599702960795503,
+    "s_rst_per_V": 4.5111985672626265,
+    "R_th0_K_per_W": 1086290.236894645,
+    "G_consolidate_S": 6.807538787324804e-07,
+    "k_ret_relax_per_s": 3.9718979704658746
+  },
+  "variability_config_task_separated": {
+    "sigma0_vset_c2c_V": 0.19,
+    "sigma0_ln_vrst_c2c": 0.48,
+    "sigma0_ln_gcons_c2c": 0.55,
+    "sigma0_ln_ghrs_rearr_c2c": 0.40698774848622166,
+    "sigma_ln_g0_ref": 2.5155062247457716,
+    "poisson_channel_exp": 0.38,
+    "sigma_vth_1t_d2d_V": 0.068,
+    "sigma_ln_vrst_d2d": 0.22,
+    "sigma_ln_ghrs_d2d": 0.62
+  },
+  "data_sha256_provenance": {
+    "1R数据.xlsx": "dbc9dc8a186092a69fb481f38588cad58337368caf635b9bb1b2167938c6d3f5",
+    "裸RRESET.xlsx": "766a8f8b82497eca9a9393cf9a9f4e748d818b5914416aaf978f2de8cc44d874",
+    "0.9V栅压.xlsx": "98d602294dd0448ae996a07c742890530b5a0e8b4ffc42662ba8262aa6b28dcd",
+    "0.9V栅压RESET.xlsx": "3e794ee648326e88dd4daf4413610357d73462b442a2f077d6eb60c9323786e3",
+    "1T1M写入.xlsx": "0887276b9ee99414a87da286feef57e5368d5364aa03e1c20934f7cc61a9e899",
+    "1T1M擦除.xlsx": "8b1f8133f5c586e51f17cd25563cbc255342d733aa8c53910efe5d7a59636e60",
+    "1.3V栅压.xlsx": "be26ededc91f9e037f3d06cb40c743da162d6932ba3652d9beb799d26104f43e",
+    "1.3V栅压RESET.xlsx": "38096c46c16c65f98449ffffaec9b212ecd2cbdeec653e56af4f46a088e94269"
+  },
+  "numerical_invariants": {
+    "zero_bias_dlnG_dt_discontinuity_bare_per_s": 5.481780591998184e-10,
+    "zero_bias_dlnG_dt_discontinuity_1t1m_per_s": 1.3772746641077527e-09,
+    "bare_concatenation_vs_sequential_max_rel_err_G": 7.28020981187608e-14,
+    "bare_concatenation_vs_sequential_max_rel_err_I": 4.9674036698080695e-14,
+    "bare_heldout_reset_step_halving_3mV_to_1p5mV_decade": 1.7843190563105587e-05,
+    "1t1m_1p1V_reset_step_halving_3mV_to_1p5mV_decade": 1.676258676591002e-05,
+    "1t1m_1p3V_reset_step_halving_3mV_to_1p5mV_decade": 1.6109459580783238e-05
+  },
+  "bare_1m_heldout_last_8": {
+    "split": "heldout_last_8",
+    "n_cycles": 8,
+    "n_valid_set_outward_points": 339,
+    "n_valid_reset_points": 1599,
+    "n_valid_reset_outward_points": 800,
+    "oracle_single_curve_floors_decade": {
+      "outward_all": 1.091711805878326,
+      "outward_0p0_to_0p6V_metallic": 0.19395722600199192,
+      "outward_0p6_to_1p1V_peel_onset": 0.7667026999078094,
+      "outward_1p1_to_1p6V_mid_taper": 1.668404368484588,
+      "outward_1p6_to_2p5V_deep_tail": 1.172777910889482,
+      "return_all": 0.4683866916023408,
+      "full_reset_all": 0.8401871578474284
+    },
+    "models": {
+      "v49": {
+        "SET_outward_RMSE_decade": 0.8414861238906177,
+        "SET_1mA_clamp_MAE_V": 0.12387068718215055,
+        "RESET_auto_windows_RMSE_decade": {
+          "outward_all": 1.267803746882611,
+          "outward_0p0_to_0p6V_metallic": 0.3163888292126108,
+          "outward_0p6_to_1p1V_peel_onset": 0.8923702929989016,
+          "outward_1p1_to_1p6V_mid_taper": 1.6998521896726435,
+          "outward_1p6_to_2p5V_deep_tail": 1.513130337100204,
+          "return_all": 1.4867914141378886,
+          "full_reset_all": 1.3815747898688455
+        },
+        "RESET_auto_windows_bias_decade": {
+          "outward_all": -0.06532724658062142,
+          "outward_0p0_to_0p6V_metallic": -0.028246109647300767,
+          "outward_0p6_to_1p1V_peel_onset": 0.38979240583410524,
+          "outward_1p1_to_1p6V_mid_taper": 0.28109610961598247,
+          "outward_1p6_to_2p5V_deep_tail": -0.5216441741939454,
+          "return_all": -1.1468921565914432,
+          "full_reset_all": -0.6057715011763979
+        },
+        "RESET_meas_0p25V_full_RMSE_decade": 1.0995519242005012,
+        "RESET_meas_0p05V_unclamped_full_RMSE_decade": 1.1102758008314109,
+        "entry_G_median_mS": 14.99999999793914,
+        "RESET_step_halving_max_decade": 0.0008892762932916751
+      },
+      "v50": {
+        "SET_outward_RMSE_decade": 0.9423374971536667,
+        "SET_1mA_clamp_MAE_V": 0.12165639999470007,
+        "RESET_auto_windows_RMSE_decade": {
+          "outward_all": 1.264643985565094,
+          "outward_0p0_to_0p6V_metallic": 0.31515473521599724,
+          "outward_0p6_to_1p1V_peel_onset": 1.120954150839192,
+          "outward_1p1_to_1p6V_mid_taper": 1.8360431561226211,
+          "outward_1p6_to_2p5V_deep_tail": 1.3264071545839127,
+          "return_all": 1.4589305215788109,
+          "full_reset_all": 1.3651871206962505
+        },
+        "RESET_auto_windows_bias_decade": {
+          "outward_all": 0.37441999492753425,
+          "outward_0p0_to_0p6V_metallic": -0.021104273199375096,
+          "outward_0p6_to_1p1V_peel_onset": 0.7660281876012556,
+          "outward_1p1_to_1p6V_mid_taper": 0.737218554929427,
+          "outward_1p6_to_2p5V_deep_tail": 0.21249899799257832,
+          "return_all": -1.121179947818957,
+          "full_reset_all": -0.3729123091715568
+        },
+        "RESET_meas_0p25V_full_RMSE_decade": 1.0652334478071122,
+        "RESET_meas_0p05V_unclamped_full_RMSE_decade": 1.164507631838837,
+        "entry_G_median_mS": 14.999999999545155,
+        "RESET_step_halving_max_decade": 7.888391282985474e-05
+      },
+      "v51": {
+        "SET_outward_RMSE_decade": 0.9423374971536667,
+        "SET_1mA_clamp_MAE_V": 0.12165639999470007,
+        "RESET_auto_windows_RMSE_decade": {
+          "outward_all": 1.153533948349371,
+          "outward_0p0_to_0p6V_metallic": 0.3156576580721338,
+          "outward_0p6_to_1p1V_peel_onset": 0.8185700656892629,
+          "outward_1p1_to_1p6V_mid_taper": 1.6991897385417372,
+          "outward_1p6_to_2p5V_deep_tail": 1.2694570895954898,
+          "return_all": 0.7792418984346876,
+          "full_reset_all": 0.984456938667292
+        },
+        "RESET_auto_windows_bias_decade": {
+          "outward_all": 0.18784314127518267,
+          "outward_0p0_to_0p6V_metallic": -0.028638571332633894,
+          "outward_0p6_to_1p1V_peel_onset": 0.16241942133124937,
+          "outward_1p1_to_1p6V_mid_taper": 0.24285060666865116,
+          "outward_1p6_to_2p5V_deep_tail": 0.306421640761374,
+          "return_all": -0.45842284326876775,
+          "full_reset_all": -0.1350877665738582
+        },
+        "RESET_meas_0p25V_full_RMSE_decade": 0.9797100462811602,
+        "RESET_meas_0p05V_unclamped_full_RMSE_decade": 0.9756651607000164,
+        "entry_G_median_mS": 14.999999999545155,
+        "RESET_step_halving_max_decade": 5.147607247859907e-05
+      },
+      "v60": {
+        "SET_outward_RMSE_decade": 0.8051451185092116,
+        "SET_1mA_clamp_MAE_V": 0.15609133775669443,
+        "RESET_auto_windows_RMSE_decade": {
+          "outward_all": 1.2427365256636942,
+          "outward_0p0_to_0p6V_metallic": 0.31490465043299615,
+          "outward_0p6_to_1p1V_peel_onset": 0.8717779928348922,
+          "outward_1p1_to_1p6V_mid_taper": 1.939753203894379,
+          "outward_1p6_to_2p5V_deep_tail": 1.2914042891970572,
+          "return_all": 0.6267967937851885,
+          "full_reset_all": 0.9843750410587959
+        },
+        "RESET_auto_windows_bias_decade": {
+          "outward_all": 0.4339689288128693,
+          "outward_0p0_to_0p6V_metallic": -0.01571049134443151,
+          "outward_0p6_to_1p1V_peel_onset": 0.37548535676667794,
+          "outward_1p1_to_1p6V_mid_taper": 0.9556295493641576,
+          "outward_1p6_to_2p5V_deep_tail": 0.4631334070160038,
+          "return_all": 0.18896734304691673,
+          "full_reset_all": 0.3115447468072432
+        },
+        "RESET_meas_0p25V_full_RMSE_decade": 0.9811814672487206,
+        "RESET_meas_0p05V_unclamped_full_RMSE_decade": 0.9841177740922056,
+        "entry_G_median_mS": 14.877671627990185,
+        "RESET_step_halving_max_decade": 1.7843190563105587e-05
+      }
+    },
+    "outward_taper_profile_uA": {
+      "0.4V": {
+        "measured_median_uA": 4073.4529029578,
+        "v49_median_uA": 2907.144064336779,
+        "v50_median_uA": 2969.5707654203247,
+        "v51_median_uA": 2927.1702287791773,
+        "v60_median_uA": 3046.0290674805824
+      },
+      "0.6V": {
+        "measured_median_uA": 3351.967548951505,
+        "v49_median_uA": 4008.695869692604,
+        "v50_median_uA": 4290.341459824725,
+        "v51_median_uA": 3780.134565824633,
+        "v60_median_uA": 3501.2827285481785
+      },
+      "0.8V": {
+        "measured_median_uA": 1169.1699619404953,
+        "v49_median_uA": 3167.1010825051576,
+        "v50_median_uA": 4960.719642954475,
+        "v51_median_uA": 1595.34848339457,
+        "v60_median_uA": 1659.20830799732
+      },
+      "1.0V": {
+        "measured_median_uA": 212.9595741280355,
+        "v49_median_uA": 217.56394217695933,
+        "v50_median_uA": 1282.9907661770847,
+        "v51_median_uA": 111.28916951048438,
+        "v60_median_uA": 443.94234911557544
+      },
+      "1.2V": {
+        "measured_median_uA": 76.55055878785774,
+        "v49_median_uA": 45.784401189691025,
+        "v50_median_uA": 95.7334324082092,
+        "v51_median_uA": 22.550398776964514,
+        "v60_median_uA": 114.30549801569786
+      },
+      "1.5V": {
+        "measured_median_uA": 1.902111833373963,
+        "v49_median_uA": 3.193155991907607,
+        "v50_median_uA": 6.466224895227923,
+        "v51_median_uA": 4.758483647885502,
+        "v60_median_uA": 15.240052790875344
+      },
+      "1.8V": {
+        "measured_median_uA": 0.23391427816932248,
+        "v49_median_uA": 1.1737534599789756,
+        "v50_median_uA": 3.1158374423445556,
+        "v51_median_uA": 2.8077270764828373,
+        "v60_median_uA": 2.6900499394783575
+      },
+      "2.4V": {
+        "measured_median_uA": 0.1921628509649055,
+        "v49_median_uA": 0.004362604491636908,
+        "v50_median_uA": 0.01947045084220895,
+        "v51_median_uA": 0.06313633930678922,
+        "v60_median_uA": 0.18247050854613353
+      }
+    },
+    "v60_mc_c2c_outward_p15_p85_coverage_pct": 11.994949494949495
+  },
+  "bare_1m_train_first_14": {
+    "split": "train_first_14",
+    "n_cycles": 14,
+    "n_valid_set_outward_points": 606,
+    "n_valid_reset_points": 2799,
+    "n_valid_reset_outward_points": 1400,
+    "oracle_single_curve_floors_decade": {
+      "outward_all": 0.9520120983911996,
+      "outward_0p0_to_0p6V_metallic": 0.2153267601053458,
+      "outward_0p6_to_1p1V_peel_onset": 0.971775612139952,
+      "outward_1p1_to_1p6V_mid_taper": 1.6358839420755515,
+      "outward_1p6_to_2p5V_deep_tail": 0.6809574378354649,
+      "return_all": 0.37888804796092374,
+      "full_reset_all": 0.7246225582571157
+    },
+    "models": {
+      "v49": {
+        "SET_outward_RMSE_decade": 0.9692640848816273,
+        "SET_1mA_clamp_MAE_V": 0.07532232215828508,
+        "RESET_auto_windows_RMSE_decade": {
+          "outward_all": 1.2228470795652602,
+          "outward_0p0_to_0p6V_metallic": 0.2693572801799295,
+          "outward_0p6_to_1p1V_peel_onset": 1.0712326367970786,
+          "outward_1p1_to_1p6V_mid_taper": 1.6467295516214273,
+          "outward_1p6_to_2p5V_deep_tail": 1.382141107444001,
+          "return_all": 1.6767828159446785,
+          "full_reset_all": 1.4673931538913723
+        },
+        "RESET_auto_windows_bias_decade": {
+          "outward_all": -0.2152580402803313,
+          "outward_0p0_to_0p6V_metallic": -0.051148229417571196,
+          "outward_0p6_to_1p1V_peel_onset": 0.4082416437056833,
+          "outward_1p1_to_1p6V_mid_taper": 0.017081605433162117,
+          "outward_1p6_to_2p5V_deep_tail": -0.7798881009244837,
+          "return_all": -1.4833818141589818,
+          "full_reset_all": -0.8490933956416147
+        },
+        "RESET_meas_0p25V_full_RMSE_decade": 1.1433887599529362,
+        "RESET_meas_0p05V_unclamped_full_RMSE_decade": 1.1382521523733868,
+        "entry_G_median_mS": 14.999999998973085,
+        "RESET_step_halving_max_decade": 0.0009010758736062484
+      },
+      "v50": {
+        "SET_outward_RMSE_decade": 1.035909995789118,
+        "SET_1mA_clamp_MAE_V": 0.049999986843729784,
+        "RESET_auto_windows_RMSE_decade": {
+          "outward_all": 1.14733375706025,
+          "outward_0p0_to_0p6V_metallic": 0.26829656631857074,
+          "outward_0p6_to_1p1V_peel_onset": 1.3250720938205016,
+          "outward_1p1_to_1p6V_mid_taper": 1.7203184299335796,
+          "outward_1p6_to_2p5V_deep_tail": 0.9819400795380412,
+          "return_all": 1.6479937350991123,
+          "full_reset_all": 1.419816554689916
+        },
+        "RESET_auto_windows_bias_decade": {
+          "outward_all": 0.23621942898952877,
+          "outward_0p0_to_0p6V_metallic": -0.04328752374745929,
+          "outward_0p6_to_1p1V_peel_onset": 0.7877064190066526,
+          "outward_1p1_to_1p6V_mid_taper": 0.47654720562836267,
+          "outward_1p6_to_2p5V_deep_tail": -0.018040987771780242,
+          "return_all": -1.457981293485423,
+          "full_reset_all": -0.61057828831753
+        },
+        "RESET_meas_0p25V_full_RMSE_decade": 1.0815964802296096,
+        "RESET_meas_0p05V_unclamped_full_RMSE_decade": 1.1491773290813307,
+        "entry_G_median_mS": 14.999999999554333,
+        "RESET_step_halving_max_decade": 7.894007535217417e-05
+      },
+      "v51": {
+        "SET_outward_RMSE_decade": 1.035909995789118,
+        "SET_1mA_clamp_MAE_V": 0.049999986843729784,
+        "RESET_auto_windows_RMSE_decade": {
+          "outward_all": 1.010000415915857,
+          "outward_0p0_to_0p6V_metallic": 0.26897611120937454,
+          "outward_0p6_to_1p1V_peel_onset": 0.9987902411570158,
+          "outward_1p1_to_1p6V_mid_taper": 1.6444768167187758,
+          "outward_1p6_to_2p5V_deep_tail": 0.8432299175206553,
+          "return_all": 0.9335948341481473,
+          "full_reset_all": 0.9725618771332276
+        },
+        "RESET_auto_windows_bias_decade": {
+          "outward_all": 0.051709702879068745,
+          "outward_0p0_to_0p6V_metallic": -0.05081470704150315,
+          "outward_0p6_to_1p1V_peel_onset": 0.1833476257404948,
+          "outward_1p1_to_1p6V_mid_taper": -0.019404186680707574,
+          "outward_1p6_to_2p5V_deep_tail": 0.08272539915312714,
+          "return_all": -0.7648681631907704,
+          "full_reset_all": -0.3564333605834912
+        },
+        "RESET_meas_0p25V_full_RMSE_decade": 0.9570148402412781,
+        "RESET_meas_0p05V_unclamped_full_RMSE_decade": 0.9452411493042697,
+        "entry_G_median_mS": 14.999999999554333,
+        "RESET_step_halving_max_decade": 5.1539942435270864e-05
+      },
+      "v60": {
+        "SET_outward_RMSE_decade": 0.8927412528481536,
+        "SET_1mA_clamp_MAE_V": 0.11066464696708321,
+        "RESET_auto_windows_RMSE_decade": {
+          "outward_all": 1.0634780682009464,
+          "outward_0p0_to_0p6V_metallic": 0.26645577898629325,
+          "outward_0p6_to_1p1V_peel_onset": 1.1055799271567277,
+          "outward_1p1_to_1p6V_mid_taper": 1.7812330991882668,
+          "outward_1p6_to_2p5V_deep_tail": 0.7980317660370854,
+          "return_all": 0.539940846544535,
+          "full_reset_all": 0.8434517264816052
+        },
+        "RESET_auto_windows_bias_decade": {
+          "outward_all": 0.2992558421379052,
+          "outward_0p0_to_0p6V_metallic": -0.038380793797710755,
+          "outward_0p6_to_1p1V_peel_onset": 0.39555561563423147,
+          "outward_1p1_to_1p6V_mid_taper": 0.6930985985137423,
+          "outward_1p6_to_2p5V_deep_tail": 0.24419616724806456,
+          "return_all": -0.08363205018541832,
+          "full_reset_all": 0.10788029324175315
+        },
+        "RESET_meas_0p25V_full_RMSE_decade": 0.8456471113978257,
+        "RESET_meas_0p05V_unclamped_full_RMSE_decade": 0.8410968460167575,
+        "entry_G_median_mS": 14.827047334241502,
+        "RESET_step_halving_max_decade": 1.779917336693391e-05
+      }
+    },
+    "outward_taper_profile_uA": {
+      "0.4V": {
+        "measured_median_uA": 4040.3294842690248,
+        "v49_median_uA": 2907.144064929385,
+        "v50_median_uA": 2969.5707659027858,
+        "v51_median_uA": 2927.1702294956694,
+        "v60_median_uA": 3040.552618869233
+      },
+      "0.6V": {
+        "measured_median_uA": 3794.499090872705,
+        "v49_median_uA": 4008.6958699677625,
+        "v50_median_uA": 4290.341461678898,
+        "v51_median_uA": 3780.1345698855234,
+        "v60_median_uA": 3495.5501452547055
+      },
+      "0.8V": {
+        "measured_median_uA": 1093.3814046438765,
+        "v49_median_uA": 3167.1010839173196,
+        "v50_median_uA": 4960.719749256015,
+        "v51_median_uA": 1595.3485058570673,
+        "v60_median_uA": 1657.7197751957008
+      },
+      "1.0V": {
+        "measured_median_uA": 219.0669329138475,
+        "v49_median_uA": 217.5639463413662,
+        "v50_median_uA": 1282.9908337543081,
+        "v51_median_uA": 111.28921410552054,
+        "v60_median_uA": 443.76445842222665
+      },
+      "1.2V": {
+        "measured_median_uA": 157.7105722390115,
+        "v49_median_uA": 45.7839794948717,
+        "v50_median_uA": 95.7334923141871,
+        "v51_median_uA": 22.550842222207223,
+        "v60_median_uA": 114.28737834393135
+      },
+      "1.5V": {
+        "measured_median_uA": 1.811846686905482,
+        "v49_median_uA": 3.191634466900614,
+        "v50_median_uA": 6.4666067927626685,
+        "v51_median_uA": 4.75797068072429,
+        "v60_median_uA": 15.235753665407398
+      },
+      "1.8V": {
+        "measured_median_uA": 0.6967830756821054,
+        "v49_median_uA": 1.1699305599523089,
+        "v50_median_uA": 3.114858488821503,
+        "v51_median_uA": 2.807470932944962,
+        "v60_median_uA": 2.6896004906157738
+      },
+      "2.4V": {
+        "measured_median_uA": 0.24575673762683448,
+        "v49_median_uA": 0.002694125813246096,
+        "v50_median_uA": 0.0174794697608833,
+        "v51_median_uA": 0.0631345382238499,
+        "v60_median_uA": 0.18242848024610958
+      }
+    }
+  },
+  "1t1m_cohorts": {
+    "0p9V_heldout_last_30": {
+      "cohort": "0p9V_heldout_last_30",
+      "gate_V": 0.9,
+      "n_paired_cycles": 30,
+      "dv_step_mV": 10.000000000000009,
+      "physical_sweep_rate_V_per_s": 0.5000000000000004,
+      "v_reset_peak_V": -1.5,
+      "n_valid_set_points": 24556,
+      "n_valid_reset_points": 8342,
+      "oracle_reset_floors_decade": {
+        "outward": 0.795688725482171,
+        "return": 0.8802643734638088,
+        "full": 0.8372284287943698
+      },
+      "measured_quantiles": {
+        "SET_ret_0p25V_median_uA": 0.0401716,
+        "out_m0p80V_p15_p50_p85_uA": [
+          0.00228182,
+          0.0270597,
+          0.08828807
+        ],
+        "out_m1p15V_p15_p50_p85_uA": [
+          0.004356915,
+          0.0450948,
+          0.23361799999999996
+        ],
+        "ret_m0p50V_p15_p50_p85_nA": [
+          0.0056745,
+          0.0429,
+          0.186732
+        ]
+      },
+      "deterministic_models": {
+        "v50": {
+          "SET_RMSE_decade": 0.22925521349141295,
+          "RESET_outward_RMSE_decade": 1.025870339170194,
+          "RESET_return_RMSE_decade": 1.1743240335668244,
+          "RESET_full_RMSE_decade": 1.0994156564787052,
+          "Full_Loop_RMSE_decade": 0.5879851560068264,
+          "G_end_median_uS": 0.03341468408390949,
+          "SET_ret_0p25V_median_uA": 0.06512469516338884,
+          "RESET_out_m0p80V_median_uA": 0.0616859648777738,
+          "RESET_out_m1p15V_median_uA": 0.15987107046375598,
+          "RESET_ret_m0p50V_median_nA": 0.4356220265665644,
+          "RESET_step_halving_max_decade": 1.9388221251012013e-05
+        },
+        "v60": {
+          "SET_RMSE_decade": 0.21343222408742762,
+          "RESET_outward_RMSE_decade": 1.1089632654321637,
+          "RESET_return_RMSE_decade": 1.0694044040409412,
+          "RESET_full_RMSE_decade": 1.0902117870916583,
+          "Full_Loop_RMSE_decade": 0.5791267926893259,
+          "G_end_median_uS": 0.06732496132481645,
+          "SET_ret_0p25V_median_uA": 0.14907397639240483,
+          "RESET_out_m0p80V_median_uA": 0.10226785899661395,
+          "RESET_out_m1p15V_median_uA": 0.18715242668749166,
+          "RESET_ret_m0p50V_median_nA": 0.023597951008124222,
+          "RESET_step_halving_max_decade": 2.4490282409433364e-05
+        }
+      },
+      "monte_carlo_models": {
+        "v50": {
+          "C2C": {
+            "SET_p15_p85_coverage_pct": 21.696629213483146,
+            "RESET_outward_p15_p85_coverage_pct": 43.862068965517246,
+            "RESET_return_p15_p85_coverage_pct": 42.64367816091954,
+            "RESET_all_p15_p85_coverage_pct": 43.252873563218394,
+            "RESET_bandwidth_MAE_decade": 0.4367271981246938,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 0.49175753979680487,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 0.904454168877358,
+            "out_m0p80V_p15_p50_p85_uA": [
+              0.020577711031733628,
+              0.04779852637124949,
+              1.8086580084834827
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              0.05726067748693676,
+              0.12606949009367163,
+              2.048987002788204
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              0.060920380322168566,
+              0.36692361914712934,
+              5.055325647882639
+            ]
+          },
+          "D2D_plus_C2C": {
+            "SET_p15_p85_coverage_pct": 91.30337078651685,
+            "RESET_outward_p15_p85_coverage_pct": 41.241379310344826,
+            "RESET_return_p15_p85_coverage_pct": 45.28735632183908,
+            "RESET_all_p15_p85_coverage_pct": 43.264367816091955,
+            "RESET_bandwidth_MAE_decade": 0.5957232715834351,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 0.6794849956187956,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 1.089000259867889,
+            "out_m0p80V_p15_p50_p85_uA": [
+              0.024201657155153735,
+              0.0725279441247983,
+              3.753636564436827
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              0.06604827879673479,
+              0.1764619449258287,
+              3.628768495531903
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              0.06755438088447208,
+              0.5822596974361193,
+              32.62777387330329
+            ]
+          }
+        },
+        "v60": {
+          "C2C": {
+            "SET_p15_p85_coverage_pct": 78.20224719101122,
+            "RESET_outward_p15_p85_coverage_pct": 85.70114942528735,
+            "RESET_return_p15_p85_coverage_pct": 57.747126436781606,
+            "RESET_all_p15_p85_coverage_pct": 71.72413793103448,
+            "RESET_bandwidth_MAE_decade": 0.8129848459824608,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 0.3355062016683115,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 0.6843715501574311,
+            "out_m0p80V_p15_p50_p85_uA": [
+              0.00013615596050693609,
+              0.03178194622695643,
+              0.177779854498641
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              0.0007706260673139397,
+              0.06296290704879719,
+              0.30557066533608307
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              0.005559576652093894,
+              0.02966856192026684,
+              0.21633078831371313
+            ]
+          },
+          "D2D_plus_C2C": {
+            "SET_p15_p85_coverage_pct": 90.67415730337078,
+            "RESET_outward_p15_p85_coverage_pct": 98.48275862068967,
+            "RESET_return_p15_p85_coverage_pct": 74.71264367816092,
+            "RESET_all_p15_p85_coverage_pct": 86.59770114942529,
+            "RESET_bandwidth_MAE_decade": 1.7298502858366511,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 0.3212635898222591,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 0.6440924070008247,
+            "out_m0p80V_p15_p50_p85_uA": [
+              0.00011033336878205469,
+              0.020269890285205303,
+              5.755757475506749
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              0.000624494599022421,
+              0.032142918334079396,
+              8.771063411887175
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              0.007398334610500946,
+              0.031754770631880654,
+              2.303573010250659
+            ]
+          }
+        }
+      }
+    },
+    "0p9V_train_first_70": {
+      "cohort": "0p9V_train_first_70",
+      "gate_V": 0.9,
+      "n_paired_cycles": 70,
+      "dv_step_mV": 10.000000000000009,
+      "physical_sweep_rate_V_per_s": 0.5000000000000004,
+      "v_reset_peak_V": -1.5,
+      "n_valid_set_points": 57378,
+      "n_valid_reset_points": 19819,
+      "oracle_reset_floors_decade": {
+        "outward": 1.1965278076677002,
+        "return": 1.149978206777091,
+        "full": 1.1739240641666813
+      },
+      "measured_quantiles": {
+        "SET_ret_0p25V_median_uA": 0.07733690000000001,
+        "out_m0p80V_p15_p50_p85_uA": [
+          0.0035450149999999995,
+          0.0689975,
+          0.803546
+        ],
+        "out_m1p15V_p15_p50_p85_uA": [
+          0.008240289999999999,
+          0.16551000000000002,
+          1.060725
+        ],
+        "ret_m0p50V_p15_p50_p85_nA": [
+          0.026863499999999995,
+          1.05655,
+          13.312269999999998
+        ]
+      },
+      "deterministic_models": {
+        "v50": {
+          "SET_RMSE_decade": 0.26419574099230986,
+          "RESET_outward_RMSE_decade": 1.2585469065573143,
+          "RESET_return_RMSE_decade": 1.3627589667514126,
+          "RESET_full_RMSE_decade": 1.3107027830920401,
+          "Full_Loop_RMSE_decade": 0.702090848690146,
+          "G_end_median_uS": 0.03469313436727551,
+          "SET_ret_0p25V_median_uA": 0.06771980666243134,
+          "RESET_out_m0p80V_median_uA": 0.06453753188390143,
+          "RESET_out_m1p15V_median_uA": 0.16799981080313456,
+          "RESET_ret_m0p50V_median_nA": 0.8986474753924544,
+          "RESET_step_halving_max_decade": 1.9276614979556936e-05
+        },
+        "v60": {
+          "SET_RMSE_decade": 0.24529292311225778,
+          "RESET_outward_RMSE_decade": 1.2669117777276042,
+          "RESET_return_RMSE_decade": 1.5214741438537471,
+          "RESET_full_RMSE_decade": 1.3975904954573994,
+          "Full_Loop_RMSE_decade": 0.7390446630369166,
+          "G_end_median_uS": 0.06843567364931377,
+          "SET_ret_0p25V_median_uA": 0.15115771547609977,
+          "RESET_out_m0p80V_median_uA": 0.10505498492240403,
+          "RESET_out_m1p15V_median_uA": 0.1948044130288981,
+          "RESET_ret_m0p50V_median_nA": 0.4595892786631206,
+          "RESET_step_halving_max_decade": 2.837250742623501e-05
+        }
+      },
+      "monte_carlo_models": {
+        "v50": {
+          "C2C": {
+            "SET_p15_p85_coverage_pct": 28.6661316211878,
+            "RESET_outward_p15_p85_coverage_pct": 60.16748768472906,
+            "RESET_return_p15_p85_coverage_pct": 56.3743842364532,
+            "RESET_all_p15_p85_coverage_pct": 58.27093596059113,
+            "RESET_bandwidth_MAE_decade": 0.41990589063111067,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 0.6945514080903644,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 1.0709984077553847,
+            "out_m0p80V_p15_p50_p85_uA": [
+              0.025438398542711196,
+              0.48030837694219847,
+              4.9252423824449005
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              0.11058839579029829,
+              0.8175545779221924,
+              4.395246348041157
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              0.3714794855090264,
+              13.621269925301128,
+              110.29839787046231
+            ]
+          },
+          "D2D_plus_C2C": {
+            "SET_p15_p85_coverage_pct": 90.63081861958267,
+            "RESET_outward_p15_p85_coverage_pct": 60.1576354679803,
+            "RESET_return_p15_p85_coverage_pct": 53.34975369458128,
+            "RESET_all_p15_p85_coverage_pct": 56.75369458128079,
+            "RESET_bandwidth_MAE_decade": 0.49577818376380683,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 0.3217060826023413,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 1.0915970934423913,
+            "out_m0p80V_p15_p50_p85_uA": [
+              0.026721251069591116,
+              0.1783370360006986,
+              4.058452042625096
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              0.10326349402262022,
+              0.40499187507881373,
+              4.038530605928257
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              0.4693732449028206,
+              14.169080553704674,
+              100.15692845472755
+            ]
+          }
+        },
+        "v60": {
+          "C2C": {
+            "SET_p15_p85_coverage_pct": 35.15730337078652,
+            "RESET_outward_p15_p85_coverage_pct": 86.82758620689656,
+            "RESET_return_p15_p85_coverage_pct": 62.32512315270936,
+            "RESET_all_p15_p85_coverage_pct": 74.57635467980296,
+            "RESET_bandwidth_MAE_decade": 0.772841088482207,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 0.3433233679604033,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 0.5956718738827508,
+            "out_m0p80V_p15_p50_p85_uA": [
+              0.0005757807974989247,
+              0.04279428501592204,
+              4.26473731379919
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              0.0032571568029048817,
+              0.1472888332808936,
+              4.411022995416228
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              0.07278203273060466,
+              2.7707506967553033,
+              24.3523239706764
+            ]
+          },
+          "D2D_plus_C2C": {
+            "SET_p15_p85_coverage_pct": 90.58747993579455,
+            "RESET_outward_p15_p85_coverage_pct": 84.09852216748769,
+            "RESET_return_p15_p85_coverage_pct": 60.827586206896555,
+            "RESET_all_p15_p85_coverage_pct": 72.46305418719213,
+            "RESET_bandwidth_MAE_decade": 0.6482888063057497,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 0.2387699737089213,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 0.6959062936207973,
+            "out_m0p80V_p15_p50_p85_uA": [
+              0.0010840962020150493,
+              0.06145435890210396,
+              3.5434960124657926
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              0.006123017915861723,
+              0.21297090545604,
+              2.9190307030844003
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              0.09665109477858674,
+              3.9285541466212726,
+              30.49690968562113
+            ]
+          }
+        }
+      }
+    },
+    "0p9V_full_100": {
+      "cohort": "0p9V_full_100",
+      "gate_V": 0.9,
+      "n_paired_cycles": 100,
+      "dv_step_mV": 10.000000000000009,
+      "physical_sweep_rate_V_per_s": 0.5000000000000004,
+      "v_reset_peak_V": -1.5,
+      "n_valid_set_points": 81934,
+      "n_valid_reset_points": 28161,
+      "oracle_reset_floors_decade": {
+        "outward": 1.1321696502680902,
+        "return": 1.1660947078066284,
+        "full": 1.1488158127705639
+      },
+      "measured_quantiles": {
+        "SET_ret_0p25V_median_uA": 0.0483616,
+        "out_m0p80V_p15_p50_p85_uA": [
+          0.00276028,
+          0.0451705,
+          0.72694
+        ],
+        "out_m1p15V_p15_p50_p85_uA": [
+          0.00472449,
+          0.095155,
+          0.9525739999999994
+        ],
+        "ret_m0p50V_p15_p50_p85_nA": [
+          0.012724499999999998,
+          0.24019500000000002,
+          9.082369999999997
+        ]
+      },
+      "deterministic_models": {
+        "v50": {
+          "SET_RMSE_decade": 0.2542301533006154,
+          "RESET_outward_RMSE_decade": 1.1932712201435152,
+          "RESET_return_RMSE_decade": 1.3107056898673326,
+          "RESET_full_RMSE_decade": 1.2518369956554996,
+          "Full_Loop_RMSE_decade": 0.670033748502341,
+          "G_end_median_uS": 0.0336293968762903,
+          "SET_ret_0p25V_median_uA": 0.06553925796848004,
+          "RESET_out_m0p80V_median_uA": 0.06221132456885683,
+          "RESET_out_m1p15V_median_uA": 0.16142621020003245,
+          "RESET_ret_m0p50V_median_nA": 0.5279677571310204,
+          "RESET_step_halving_max_decade": 1.9359218135051314e-05
+        },
+        "v60": {
+          "SET_RMSE_decade": 0.23619780077550007,
+          "RESET_outward_RMSE_decade": 1.2215042545588015,
+          "RESET_return_RMSE_decade": 1.4049707661704662,
+          "RESET_full_RMSE_decade": 1.314053450905946,
+          "Full_Loop_RMSE_decade": 0.6951243889366524,
+          "G_end_median_uS": 0.0675011641797134,
+          "SET_ret_0p25V_median_uA": 0.1493737839356116,
+          "RESET_out_m0p80V_median_uA": 0.10278796934578037,
+          "RESET_out_m1p15V_median_uA": 0.18866903103951208,
+          "RESET_ret_m0p50V_median_nA": 0.11303646196778305,
+          "RESET_step_halving_max_decade": 2.9553370827544144e-05
+        }
+      },
+      "monte_carlo_models": {
+        "v50": {
+          "C2C": {
+            "SET_p15_p85_coverage_pct": 27.98876404494382,
+            "RESET_outward_p15_p85_coverage_pct": 62.241379310344826,
+            "RESET_return_p15_p85_coverage_pct": 55.344827586206904,
+            "RESET_all_p15_p85_coverage_pct": 58.793103448275865,
+            "RESET_bandwidth_MAE_decade": 0.34561276693281223,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 0.393186324115999,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 1.1933668199905834,
+            "out_m0p80V_p15_p50_p85_uA": [
+              0.015025962807985807,
+              0.09549544759931487,
+              3.2201294073981575
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              0.04297383865448823,
+              0.26241520536916485,
+              3.5415807975467937
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              0.11088102167280532,
+              5.47874178494078,
+              44.977911370503584
+            ]
+          },
+          "D2D_plus_C2C": {
+            "SET_p15_p85_coverage_pct": 92.69438202247191,
+            "RESET_outward_p15_p85_coverage_pct": 65.41379310344828,
+            "RESET_return_p15_p85_coverage_pct": 64.36551724137931,
+            "RESET_all_p15_p85_coverage_pct": 64.8896551724138,
+            "RESET_bandwidth_MAE_decade": 0.26118537210374965,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 0.11676754662101571,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 0.7526504272558625,
+            "out_m0p80V_p15_p50_p85_uA": [
+              0.013783503207992542,
+              0.04458024561545037,
+              3.716832048060197
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              0.036397939469313044,
+              0.13024140788328029,
+              3.877357802354201
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              0.05641738140875611,
+              1.5252119428342643,
+              62.32805133546608
+            ]
+          }
+        },
+        "v60": {
+          "C2C": {
+            "SET_p15_p85_coverage_pct": 75.06966292134831,
+            "RESET_outward_p15_p85_coverage_pct": 94.00689655172414,
+            "RESET_return_p15_p85_coverage_pct": 71.72413793103448,
+            "RESET_all_p15_p85_coverage_pct": 82.86551724137931,
+            "RESET_bandwidth_MAE_decade": 1.2001006622639683,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 0.15230028413928626,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 0.4586692208809638,
+            "out_m0p80V_p15_p50_p85_uA": [
+              0.00012186706263915107,
+              0.03214447214114444,
+              4.899632800774946
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              0.0006897659039978855,
+              0.08324377952199341,
+              6.433898953771665
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              0.015077818089461497,
+              0.41088402671904056,
+              19.40985219676771
+            ]
+          },
+          "D2D_plus_C2C": {
+            "SET_p15_p85_coverage_pct": 92.20224719101124,
+            "RESET_outward_p15_p85_coverage_pct": 74.75172413793103,
+            "RESET_return_p15_p85_coverage_pct": 65.8344827586207,
+            "RESET_all_p15_p85_coverage_pct": 70.29310344827586,
+            "RESET_bandwidth_MAE_decade": 0.5170498738477255,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 0.5493859463124137,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 0.49756338502857916,
+            "out_m0p80V_p15_p50_p85_uA": [
+              0.0001730411260373124,
+              0.01467789392148879,
+              0.3097169596563347
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              0.0007662741876278581,
+              0.037465995491193976,
+              0.7016895427555558
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              0.01623297185285244,
+              0.2939858506290695,
+              9.843747223977859
+            ]
+          }
+        }
+      }
+    },
+    "1p1V_fig2c_zeroshot_50_1p0Vs": {
+      "cohort": "1p1V_fig2c_zeroshot_50_1p0Vs",
+      "gate_V": 1.1,
+      "n_paired_cycles": 50,
+      "dv_step_mV": 20.000000000000018,
+      "physical_sweep_rate_V_per_s": 1.0000000000000009,
+      "v_reset_peak_V": -1.7,
+      "n_valid_set_points": 22234,
+      "n_valid_reset_points": 8300,
+      "oracle_reset_floors_decade": {
+        "outward": 0.1487082108354391,
+        "return": 0.2381518219012729,
+        "full": 0.19853264497907266
+      },
+      "measured_quantiles": {
+        "SET_ret_0p25V_median_uA": 1.07875,
+        "out_m0p80V_p15_p50_p85_uA": [
+          1.955945,
+          2.6655,
+          3.66344
+        ],
+        "out_m1p15V_p15_p50_p85_uA": [
+          1.90146,
+          2.9456,
+          3.6083999999999996
+        ],
+        "ret_m0p50V_p15_p50_p85_nA": [
+          14.85688,
+          27.116000000000003,
+          46.20354
+        ]
+      },
+      "deterministic_models": {
+        "v50": {
+          "SET_RMSE_decade": 0.2023995281741004,
+          "RESET_outward_RMSE_decade": 0.8116797517397346,
+          "RESET_return_RMSE_decade": 0.595072296758851,
+          "RESET_full_RMSE_decade": 0.711665320833512,
+          "Full_Loop_RMSE_decade": 0.40927019732364844,
+          "G_end_median_uS": 0.14948475344819445,
+          "SET_ret_0p25V_median_uA": 0.17983301934770876,
+          "RESET_out_m0p80V_median_uA": 0.39625948698663366,
+          "RESET_out_m1p15V_median_uA": 0.8148136608972348,
+          "RESET_ret_m0p50V_median_nA": 7.772098736297064,
+          "RESET_step_halving_max_decade": 2.559963751164294e-05
+        },
+        "v60": {
+          "SET_RMSE_decade": 0.15805439870171498,
+          "RESET_outward_RMSE_decade": 0.37874897411661196,
+          "RESET_return_RMSE_decade": 0.6658187541767532,
+          "RESET_full_RMSE_decade": 0.5416481324660272,
+          "Full_Loop_RMSE_decade": 0.312954104415467,
+          "G_end_median_uS": 1.6568639220643786,
+          "SET_ret_0p25V_median_uA": 0.7804486624364111,
+          "RESET_out_m0p80V_median_uA": 6.56767748266544,
+          "RESET_out_m1p15V_median_uA": 9.633838844747821,
+          "RESET_ret_m0p50V_median_nA": 5.5043275245268735,
+          "RESET_step_halving_max_decade": 1.676258676591002e-05
+        }
+      },
+      "monte_carlo_models": {
+        "v50": {
+          "C2C": {
+            "SET_p15_p85_coverage_pct": 23.085201793721975,
+            "RESET_outward_p15_p85_coverage_pct": 97.75903614457832,
+            "RESET_return_p15_p85_coverage_pct": 66.55421686746989,
+            "RESET_all_p15_p85_coverage_pct": 82.1566265060241,
+            "RESET_bandwidth_MAE_decade": 0.9792434753216835,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 0.37408979691653393,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 0.3740407265344656,
+            "out_m0p80V_p15_p50_p85_uA": [
+              0.07876349436584369,
+              1.3739192969658622,
+              6.726288204992918
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              0.2183204343384406,
+              2.351642285324607,
+              5.274642830093724
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              3.915376676104858,
+              20.0797153762251,
+              58.11483270155331
+            ]
+          },
+          "D2D_plus_C2C": {
+            "SET_p15_p85_coverage_pct": 76.70403587443946,
+            "RESET_outward_p15_p85_coverage_pct": 98.0722891566265,
+            "RESET_return_p15_p85_coverage_pct": 79.03614457831326,
+            "RESET_all_p15_p85_coverage_pct": 88.55421686746988,
+            "RESET_bandwidth_MAE_decade": 1.07524498069181,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 0.537319155354511,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 0.37625867641032645,
+            "out_m0p80V_p15_p50_p85_uA": [
+              0.05768528851467764,
+              0.8781833988514675,
+              8.177506711327558
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              0.1655168399830865,
+              1.8139711247148473,
+              5.367951725460957
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              4.697534390875461,
+              16.062473546771724,
+              66.37019403251408
+            ]
+          }
+        },
+        "v60": {
+          "C2C": {
+            "SET_p15_p85_coverage_pct": 22.376681614349774,
+            "RESET_outward_p15_p85_coverage_pct": 99.3975903614458,
+            "RESET_return_p15_p85_coverage_pct": 29.253012048192772,
+            "RESET_all_p15_p85_coverage_pct": 64.32530120481927,
+            "RESET_bandwidth_MAE_decade": 1.2139442867190307,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 0.42694519834277916,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 0.5482677520078588,
+            "out_m0p80V_p15_p50_p85_uA": [
+              0.036409234313166935,
+              1.2705532276606861,
+              10.03795803403137
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              0.10838489020445838,
+              1.879095790275112,
+              15.36103738116213
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              2.2340037003051396,
+              8.035211038961153,
+              27.313322673573435
+            ]
+          },
+          "D2D_plus_C2C": {
+            "SET_p15_p85_coverage_pct": 87.67264573991031,
+            "RESET_outward_p15_p85_coverage_pct": 99.3975903614458,
+            "RESET_return_p15_p85_coverage_pct": 29.30120481927711,
+            "RESET_all_p15_p85_coverage_pct": 64.34939759036145,
+            "RESET_bandwidth_MAE_decade": 1.221361428927885,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 1.2395614214079755,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 0.57148392391796,
+            "out_m0p80V_p15_p50_p85_uA": [
+              0.02863875227343441,
+              0.14029607592558335,
+              11.14966394910172
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              0.08601891061667859,
+              0.2990438331317818,
+              17.344359903497388
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              3.718968433180781,
+              7.730197764239924,
+              33.01230537766673
+            ]
+          }
+        }
+      }
+    },
+    "1p3V_heldout_last_31": {
+      "cohort": "1p3V_heldout_last_31",
+      "gate_V": 1.3,
+      "n_paired_cycles": 31,
+      "dv_step_mV": 10.000000000000009,
+      "physical_sweep_rate_V_per_s": 0.5000000000000004,
+      "v_reset_peak_V": -1.5,
+      "n_valid_set_points": 25447,
+      "n_valid_reset_points": 8948,
+      "oracle_reset_floors_decade": {
+        "outward": 1.0764722457810805,
+        "return": 0.9866991039627127,
+        "full": 1.0327722373483652
+      },
+      "measured_quantiles": {
+        "SET_ret_0p25V_median_uA": 11.586,
+        "out_m0p80V_p15_p50_p85_uA": [
+          0.0630554,
+          0.24192,
+          8.775500000000001
+        ],
+        "out_m1p15V_p15_p50_p85_uA": [
+          0.0594638,
+          0.33532,
+          9.89465
+        ],
+        "ret_m0p50V_p15_p50_p85_nA": [
+          0.11693999999999999,
+          1.9648,
+          29.7888
+        ]
+      },
+      "deterministic_models": {
+        "v50": {
+          "SET_RMSE_decade": 0.25348357935323435,
+          "RESET_outward_RMSE_decade": 1.3252276752961014,
+          "RESET_return_RMSE_decade": 1.2682355322028562,
+          "RESET_full_RMSE_decade": 1.2971783861733177,
+          "Full_Loop_RMSE_decade": 0.696628989530184,
+          "G_end_median_uS": 24.717820774351576,
+          "SET_ret_0p25V_median_uA": 5.550712730299252,
+          "RESET_out_m0p80V_median_uA": 8.437745613073773,
+          "RESET_out_m1p15V_median_uA": 3.2351391416750475,
+          "RESET_ret_m0p50V_median_nA": 12.645485640164864,
+          "RESET_step_halving_max_decade": 0.00013353091755520478
+        },
+        "v60": {
+          "SET_RMSE_decade": 0.2600827021622543,
+          "RESET_outward_RMSE_decade": 1.5298174216817726,
+          "RESET_return_RMSE_decade": 1.0331066365324557,
+          "RESET_full_RMSE_decade": 1.3064505360739624,
+          "Full_Loop_RMSE_decade": 0.7029080970791777,
+          "G_end_median_uS": 11.013599661381933,
+          "SET_ret_0p25V_median_uA": 3.0624544886565515,
+          "RESET_out_m0p80V_median_uA": 15.188064005150057,
+          "RESET_out_m1p15V_median_uA": 18.2846651252962,
+          "RESET_ret_m0p50V_median_nA": 2.6964469298714002,
+          "RESET_step_halving_max_decade": 1.3176594498416135e-05
+        }
+      },
+      "monte_carlo_models": {
+        "v50": {
+          "C2C": {
+            "SET_p15_p85_coverage_pct": 15.146792316056542,
+            "RESET_outward_p15_p85_coverage_pct": 3.203559510567297,
+            "RESET_return_p15_p85_coverage_pct": 13.615127919911012,
+            "RESET_all_p15_p85_coverage_pct": 8.409343715239155,
+            "RESET_bandwidth_MAE_decade": 1.980856301051887,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 0.8497389827134917,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 0.8054694679609937,
+            "out_m0p80V_p15_p50_p85_uA": [
+              4.524917009009676,
+              8.48228442158092,
+              15.6761317175165
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              2.8043447917539264,
+              3.2715192237278297,
+              3.693921069444545
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              7.492381923657097,
+              16.08344052217103,
+              32.5987121813284
+            ]
+          },
+          "D2D_plus_C2C": {
+            "SET_p15_p85_coverage_pct": 76.1399057629576,
+            "RESET_outward_p15_p85_coverage_pct": 4.605116796440489,
+            "RESET_return_p15_p85_coverage_pct": 23.5817575083426,
+            "RESET_all_p15_p85_coverage_pct": 14.093437152391546,
+            "RESET_bandwidth_MAE_decade": 1.6880477315758697,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 0.8228895222636153,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 0.8338281385228908,
+            "out_m0p80V_p15_p50_p85_uA": [
+              3.923573143031016,
+              5.534262977541209,
+              15.705924125239418
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              2.5366436892053272,
+              3.2195568852664627,
+              3.9272655915761585
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              4.9515305386247865,
+              17.57351359620328,
+              80.95772109015883
+            ]
+          }
+        },
+        "v60": {
+          "C2C": {
+            "SET_p15_p85_coverage_pct": 30.692279811525914,
+            "RESET_outward_p15_p85_coverage_pct": 20.378197997775306,
+            "RESET_return_p15_p85_coverage_pct": 41.37931034482759,
+            "RESET_all_p15_p85_coverage_pct": 30.87875417130145,
+            "RESET_bandwidth_MAE_decade": 1.2546779200835616,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 1.184829384333073,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 0.43784045891470513,
+            "out_m0p80V_p15_p50_p85_uA": [
+              3.475468684706922,
+              14.961162867753519,
+              16.532268129878574
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              1.5854400834685645,
+              15.488484717478908,
+              24.56228986464759
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              0.9593731785036779,
+              5.401369602398818,
+              31.755498337941304
+            ]
+          },
+          "D2D_plus_C2C": {
+            "SET_p15_p85_coverage_pct": 73.7187386734324,
+            "RESET_outward_p15_p85_coverage_pct": 63.42602892102336,
+            "RESET_return_p15_p85_coverage_pct": 59.59955506117909,
+            "RESET_all_p15_p85_coverage_pct": 61.512791991101224,
+            "RESET_bandwidth_MAE_decade": 0.7272535018576685,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 1.8574746152883594,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 0.23063519745177224,
+            "out_m0p80V_p15_p50_p85_uA": [
+              0.005901955886836528,
+              0.09958236072226258,
+              14.851973906611265
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              0.03296817360644322,
+              0.31881412421673455,
+              18.875894965714433
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              0.36101522270921416,
+              3.0558923425943,
+              67.68571867801272
+            ]
+          }
+        }
+      }
+    },
+    "1p3V_train_first_70": {
+      "cohort": "1p3V_train_first_70",
+      "gate_V": 1.3,
+      "n_paired_cycles": 70,
+      "dv_step_mV": 10.000000000000009,
+      "physical_sweep_rate_V_per_s": 0.5000000000000004,
+      "v_reset_peak_V": -1.5,
+      "n_valid_set_points": 57477,
+      "n_valid_reset_points": 20160,
+      "oracle_reset_floors_decade": {
+        "outward": 0.8348586027452611,
+        "return": 0.797743150560262,
+        "full": 0.81655596687042
+      },
+      "measured_quantiles": {
+        "SET_ret_0p25V_median_uA": 1.56055,
+        "out_m0p80V_p15_p50_p85_uA": [
+          1.2194809999999998,
+          9.40655,
+          16.285399999999996
+        ],
+        "out_m1p15V_p15_p50_p85_uA": [
+          3.389275,
+          13.013,
+          19.3525
+        ],
+        "ret_m0p50V_p15_p50_p85_nA": [
+          10.24109,
+          58.0,
+          249.271
+        ]
+      },
+      "deterministic_models": {
+        "v50": {
+          "SET_RMSE_decade": 0.28215327199242524,
+          "RESET_outward_RMSE_decade": 0.932461227082163,
+          "RESET_return_RMSE_decade": 0.8035558951663551,
+          "RESET_full_RMSE_decade": 0.8705512134930788,
+          "Full_Loop_RMSE_decade": 0.5056988972175526,
+          "G_end_median_uS": 24.719356134071397,
+          "SET_ret_0p25V_median_uA": 5.5509684478894545,
+          "RESET_out_m0p80V_median_uA": 8.499462974441936,
+          "RESET_out_m1p15V_median_uA": 3.3885091169571586,
+          "RESET_ret_m0p50V_median_nA": 53.21428142786232,
+          "RESET_step_halving_max_decade": 0.00013360445167461788
+        },
+        "v60": {
+          "SET_RMSE_decade": 0.2821621303532913,
+          "RESET_outward_RMSE_decade": 0.9219995168864344,
+          "RESET_return_RMSE_decade": 0.9375053209774711,
+          "RESET_full_RMSE_decade": 0.9297662839981881,
+          "Full_Loop_RMSE_decade": 0.5323696431839374,
+          "G_end_median_uS": 11.072443813308276,
+          "SET_ret_0p25V_median_uA": 3.0742209522862676,
+          "RESET_out_m0p80V_median_uA": 15.213617476661115,
+          "RESET_out_m1p15V_median_uA": 18.45137468772482,
+          "RESET_ret_m0p50V_median_nA": 40.883946732978444,
+          "RESET_step_halving_max_decade": 1.9059533341567865e-05
+        }
+      },
+      "monte_carlo_models": {
+        "v50": {
+          "C2C": {
+            "SET_p15_p85_coverage_pct": 11.34510433386838,
+            "RESET_outward_p15_p85_coverage_pct": 9.724137931034482,
+            "RESET_return_p15_p85_coverage_pct": 40.935960591133004,
+            "RESET_all_p15_p85_coverage_pct": 25.330049261083744,
+            "RESET_bandwidth_MAE_decade": 0.5785836136314899,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 0.4970025000941638,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 0.37596385613128414,
+            "out_m0p80V_p15_p50_p85_uA": [
+              4.594336477757129,
+              8.921169257277375,
+              14.756599046893173
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              3.030228865806592,
+              3.5679705798557793,
+              4.171530900141025
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              12.43374503688119,
+              74.97616484098612,
+              197.4493163971037
+            ]
+          },
+          "D2D_plus_C2C": {
+            "SET_p15_p85_coverage_pct": 74.40930979133226,
+            "RESET_outward_p15_p85_coverage_pct": 17.17241379310345,
+            "RESET_return_p15_p85_coverage_pct": 36.610837438423644,
+            "RESET_all_p15_p85_coverage_pct": 26.891625615763548,
+            "RESET_bandwidth_MAE_decade": 0.529278543714599,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 0.5013173831758657,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 0.3963913803207858,
+            "out_m0p80V_p15_p50_p85_uA": [
+              3.9839890298106826,
+              7.4764297367834445,
+              17.385873940862076
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              2.7510801323283895,
+              3.550983948429318,
+              4.575015280251036
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              11.627911170383156,
+              47.81961540238707,
+              163.67179508928416
+            ]
+          }
+        },
+        "v60": {
+          "C2C": {
+            "SET_p15_p85_coverage_pct": 32.1669341894061,
+            "RESET_outward_p15_p85_coverage_pct": 69.01477832512315,
+            "RESET_return_p15_p85_coverage_pct": 53.53694581280788,
+            "RESET_all_p15_p85_coverage_pct": 61.275862068965516,
+            "RESET_bandwidth_MAE_decade": 0.4552847827081026,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 0.2746185255016158,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 0.3842798343611654,
+            "out_m0p80V_p15_p50_p85_uA": [
+              0.3524417022302037,
+              14.712560264273774,
+              16.398558960689652
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              0.9398253339386589,
+              16.86409878029405,
+              24.713551627423787
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              2.564423428588025,
+              70.93849302301183,
+              227.610773122703
+            ]
+          },
+          "D2D_plus_C2C": {
+            "SET_p15_p85_coverage_pct": 81.29373996789727,
+            "RESET_outward_p15_p85_coverage_pct": 77.57635467980295,
+            "RESET_return_p15_p85_coverage_pct": 53.08374384236453,
+            "RESET_all_p15_p85_coverage_pct": 65.33004926108374,
+            "RESET_bandwidth_MAE_decade": 1.2275927181857418,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 0.31714607528830424,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 0.5762738329078995,
+            "out_m0p80V_p15_p50_p85_uA": [
+              0.010341186977516272,
+              9.863715881577312,
+              16.72700560231501
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              0.05658053935906788,
+              6.2541964574502185,
+              26.124433638514294
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              1.8736465983611208,
+              27.654070001682037,
+              192.05070167526924
+            ]
+          }
+        }
+      }
+    },
+    "1p3V_full_101": {
+      "cohort": "1p3V_full_101",
+      "gate_V": 1.3,
+      "n_paired_cycles": 101,
+      "dv_step_mV": 10.000000000000009,
+      "physical_sweep_rate_V_per_s": 0.5000000000000004,
+      "v_reset_peak_V": -1.5,
+      "n_valid_set_points": 82924,
+      "n_valid_reset_points": 29108,
+      "oracle_reset_floors_decade": {
+        "outward": 0.9922409840777555,
+        "return": 1.0545145523696522,
+        "full": 1.0237551019656586
+      },
+      "measured_quantiles": {
+        "SET_ret_0p25V_median_uA": 1.8013000000000001,
+        "out_m0p80V_p15_p50_p85_uA": [
+          0.0881492,
+          7.2134,
+          13.48
+        ],
+        "out_m1p15V_p15_p50_p85_uA": [
+          0.17968,
+          9.2449,
+          19.124
+        ],
+        "ret_m0p50V_p15_p50_p85_nA": [
+          1.2960999999999998,
+          30.9828,
+          202.14000000000001
+        ]
+      },
+      "deterministic_models": {
+        "v50": {
+          "SET_RMSE_decade": 0.27367471583029285,
+          "RESET_outward_RMSE_decade": 1.0688828750551111,
+          "RESET_return_RMSE_decade": 0.970140759151928,
+          "RESET_full_RMSE_decade": 1.020859004793906,
+          "Full_Loop_RMSE_decade": 0.5711468983038228,
+          "G_end_median_uS": 24.718552909829228,
+          "SET_ret_0p25V_median_uA": 5.5508348233997395,
+          "RESET_out_m0p80V_median_uA": 8.454641079591102,
+          "RESET_out_m1p15V_median_uA": 3.2765778607318814,
+          "RESET_ret_m0p50V_median_nA": 23.3751634361075,
+          "RESET_step_halving_max_decade": 0.00013512926137981512
+        },
+        "v60": {
+          "SET_RMSE_decade": 0.2755745589763897,
+          "RESET_outward_RMSE_decade": 1.144084936787111,
+          "RESET_return_RMSE_decade": 0.9678514931770209,
+          "RESET_full_RMSE_decade": 1.0599098202193316,
+          "Full_Loop_RMSE_decade": 0.5899939818011698,
+          "G_end_median_uS": 11.04182355085917,
+          "SET_ret_0p25V_median_uA": 3.0680994297757413,
+          "RESET_out_m0p80V_median_uA": 15.199433683659194,
+          "RESET_out_m1p15V_median_uA": 18.342278131160707,
+          "RESET_ret_m0p50V_median_nA": 11.010150354264397,
+          "RESET_step_halving_max_decade": 1.6109459580783238e-05
+        }
+      },
+      "monte_carlo_models": {
+        "v50": {
+          "C2C": {
+            "SET_p15_p85_coverage_pct": 15.171876738235621,
+            "RESET_outward_p15_p85_coverage_pct": 9.136223967224309,
+            "RESET_return_p15_p85_coverage_pct": 27.17651075452373,
+            "RESET_all_p15_p85_coverage_pct": 18.156367360874018,
+            "RESET_bandwidth_MAE_decade": 1.451801471313446,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 0.4589639747430151,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 0.42295078919183077,
+            "out_m0p80V_p15_p50_p85_uA": [
+              4.4697789485841,
+              8.868664913903853,
+              16.922459920008375
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              2.9032518671094283,
+              3.3272208634071085,
+              4.059410732877371
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              8.118714340519174,
+              28.627642230127783,
+              117.94922920195316
+            ]
+          },
+          "D2D_plus_C2C": {
+            "SET_p15_p85_coverage_pct": 64.35866058515964,
+            "RESET_outward_p15_p85_coverage_pct": 14.393991123250254,
+            "RESET_return_p15_p85_coverage_pct": 35.82792762034824,
+            "RESET_all_p15_p85_coverage_pct": 25.110959371799247,
+            "RESET_bandwidth_MAE_decade": 1.287307226288088,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 0.43626694195518845,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 0.40313424966461137,
+            "out_m0p80V_p15_p50_p85_uA": [
+              4.1921880618190315,
+              8.041889443203866,
+              17.266602940330483
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              2.7088099109645696,
+              3.355038959787332,
+              4.304892852924947
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              7.519287047347542,
+              28.88260723895528,
+              178.98535658764953
+            ]
+          }
+        },
+        "v60": {
+          "C2C": {
+            "SET_p15_p85_coverage_pct": 34.92935810434976,
+            "RESET_outward_p15_p85_coverage_pct": 60.914988050529196,
+            "RESET_return_p15_p85_coverage_pct": 43.18880163878457,
+            "RESET_all_p15_p85_coverage_pct": 52.05189484465688,
+            "RESET_bandwidth_MAE_decade": 0.4999429501374611,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 0.27281770266678235,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 0.5228544618871221,
+            "out_m0p80V_p15_p50_p85_uA": [
+              0.23763411488035904,
+              14.27370846082751,
+              16.856399260759265
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              0.66439817449938,
+              13.475232843026244,
+              26.44640779684939
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              1.5097729540752964,
+              19.71391670468621,
+              122.65163523878296
+            ]
+          },
+          "D2D_plus_C2C": {
+            "SET_p15_p85_coverage_pct": 79.28913116030705,
+            "RESET_outward_p15_p85_coverage_pct": 68.02321611471493,
+            "RESET_return_p15_p85_coverage_pct": 50.781836804370094,
+            "RESET_all_p15_p85_coverage_pct": 59.40252645954251,
+            "RESET_bandwidth_MAE_decade": 0.5256022323543144,
+            "RESET_p50_outward_RMSE_vs_meas_p50_decade": 0.2883996486790932,
+            "RESET_p50_return_RMSE_vs_meas_p50_decade": 0.6406233752171984,
+            "out_m0p80V_p15_p50_p85_uA": [
+              0.03200676802520934,
+              11.914628409437231,
+              16.43528113414766
+            ],
+            "out_m1p15V_p15_p50_p85_uA": [
+              0.1480377127549816,
+              6.621758011150495,
+              23.319019067881538
+            ],
+            "ret_m0p50V_p15_p50_p85_nA": [
+              1.0579058482913783,
+              13.018928241483358,
+              163.94311244746177
+            ]
+          }
+        }
+      }
+    }
+  },
+  "runtime_seconds": 416.18162393569946
+}
