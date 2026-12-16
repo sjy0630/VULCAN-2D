@@ -1,9 +1,13 @@
 # VULCAN-2D
 
-历次模型改动、物理解释、误差与原始曲线见 [模型探索记录](docs/model-exploration/README.md)，更新至 **2026-12-10**。
+历次模型改动、物理解释、误差与原始曲线见 [模型探索记录](docs/model-exploration/README.md)，更新至 **2026-12-16**。
 每次模型更新按[迭代协议](docs/model-exploration/PROTOCOL.md)归档，并使用[记录模板](docs/model-exploration/ITERATION_TEMPLATE.md)。
 
-## 2026-12-10 最新进展与交接说明（`v5.1` → `v6.0`）
+## 2026-12-16 · v6.0 随机并联束与 P0–P2 修复
+
+以 [UnifiedCompactV60](analysis/unified_compact_v60.py) 为确定性核心。[并联束](analysis/parallel_bundle_v60.py)支持按时间步更新、跨圈续算和高场应力回复。[模型说明与测试命令](docs/model-exploration/iterations/2026-12-16-02-p0-p2/MODEL.md)记录了适用条件、配对修正、裸器件回程改善和仍未解决的强态突降问题。下方历史结果沿用当时的筛选和配对方式。
+
+## 2026-12-10 进展与交接说明（`v5.1` → `v6.0`）
 
 本轮基于 `v5.0`（`2026-12-07-01` 时间域模型）完成了两次归档迭代，主线已升级至 **`UnifiedCompactV60` + `HierarchicalVariabilityV60`（`v6.0`，12 共享材料参数，路线 A 去补丁第一性原理统一模型）**：
 

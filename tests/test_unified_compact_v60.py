@@ -179,6 +179,49 @@ class TestUnifiedCompactV60(unittest.TestCase):
         np.testing.assert_allclose(mc_a["rst_p15"], mc_b["rst_p15"], rtol=1e-12)
         np.testing.assert_allclose(mc_a["rst_p85"], mc_b["rst_p85"], rtol=1e-12)
 
+    def test_positive_set_not_capped_by_higher_hrs_floor_and_mc_hysteresis_open(self):
+        # Regression: g_hrs_floor > g0 (which occurs in ~40% of MC samples) must never cap positive SET g_ceil.
+        v_set = np.r_[np.linspace(0.0, 5.0, 251), np.linspace(4.98, 0.0, 250)]
+        g0 = np.array([2.0e-10])
+        g_floor_hi = np.array([1.0e-9])
+        cur, _, _, g_w, _ = self.model.integrate_waveform(
+            v_set, g0, fwd_1t=self.fc_13, rev_1t=self.rc_13, v_reset_prev=1.5, step=0.015, g_hrs_floor=g_floor_hi
+        )
+        self.assertGreater(float(g_w[0, 250]), 1.0e-6)
+        self.assertGreater(abs(float(cur[0, 475])) / abs(float(cur[0, 25])), 1000.0)
+
+        # In MC ensembles, SET return p15 must stay well above SET outward p85 (open hysteresis window).
+        v_rst = np.r_[np.linspace(0.0, -1.5, 76), np.linspace(-1.48, 0.0, 75)]
+        rev_fn = lambda g: (
+            np.linspace(0.0, 2.0, 201),
+            np.array([self.rev_lookup.current(float(v), float(g)) for v in np.linspace(0.0, 2.0, 201)]),
+        )
+        pool = 2.0e-10 * np.exp(np.linspace(-1.0, 1.0, 32))
+        mc = self.var_wrap.simulate_ensemble_loop(
+            v_set, v_rst, pool, self.nmos, 1.3, rev_1t_fn=rev_fn, v_reset_prev=1.5, n_mc=48, include_d2d=True, seed=20261209
+        )
+        ko = int(np.argmin(np.abs(v_set[:251] - 0.50)))
+        kr = 250 + int(np.argmin(np.abs(v_set[250:] - 0.50)))
+        self.assertGreater(float(mc["set_p15"][kr]) / float(mc["set_p85"][ko]), 100.0)
+
+        # Even at low gate Vg = 0.9 V (0.50 V/s) with wide g0 spread (full-cohort regime), Weibull weakest-link
+        # nucleation preserves a clear >15x SET hysteresis window between return p15 and outward p85.
+        pool_09 = 2.0e-10 * np.exp(np.linspace(-2.5, 2.5, 64))
+        mc_09 = self.var_wrap.simulate_ensemble_loop(
+            v_set,
+            v_rst,
+            pool_09,
+            self.nmos,
+            0.9,
+            rev_1t_fn=rev_fn,
+            v_reset_prev=1.5,
+            n_mc=64,
+            include_d2d=False,
+            seed=20261209,
+            sweep_rate_v_per_s=0.50,
+        )
+        self.assertGreater(float(mc_09["set_p15"][kr]) / float(mc_09["set_p85"][ko]), 15.0)
+
 
 if __name__ == "__main__":
     unittest.main()

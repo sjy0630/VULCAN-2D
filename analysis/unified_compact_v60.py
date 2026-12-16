@@ -406,7 +406,7 @@ class UnifiedCompactV60:
         )
 
         eta_neg = np.tanh(np.square(np.maximum(-vh_s / 0.05, 0.0)))
-        below_eq = g < g_eff_base
+        below_eq = (vh_s < 0.0) & (g < g_eff_base)
         if np.any(below_eq):
             z = np.clip(-((-vh_s) - V_REV_STRESS_ONSET_V) / DV_REV_STRESS_V, -40.0, 40.0)
             hf_sig = eta_neg / (1.0 + np.exp(z))
@@ -959,16 +959,22 @@ class HierarchicalVariabilityV60:
         g0_mc = g0_arr[idx_draw]
 
         sig_vs = cfg.sigma0_vset_c2c_V * eff_fac
-        sig_gc = cfg.sigma0_ln_gcons_c2c * eff_fac
+        sig_gc = cfg.sigma0_ln_gcons_c2c * min(eff_fac, 0.55)
         sig_vr = cfg.sigma0_ln_vrst_c2c * eff_fac
         sig_rearr = cfg.sigma0_ln_ghrs_rearr_c2c * eff_fac
 
         z_fil = rng.normal(0.0, 1.0, size=n_mc)
         z_vset_ind = rng.normal(0.0, 1.0, size=n_mc)
+        z_set = -0.58 * z_fil + 0.81 * z_vset_ind
+        # Weibull weakest-link dielectric breakdown: intrinsic vacancy background bounds the upper breakdown field
+        # (+0.019 * v_set0 ≈ +31 mV, preventing unphysical non-nucleating low-gate tails), while favorable defect
+        # percolation clusters form the left tail (-sig_vs * |z_set|).
+        dv_up_cap = 0.019 * self.core.v_set0
+        dv_set = np.where(z_set >= 0.0, dv_up_cap * np.tanh((sig_vs * z_set) / dv_up_cap), sig_vs * z_set)
         v_set_mc = np.clip(
-            self.core.v_set0 + sig_vs * (-0.58 * z_fil + 0.81 * z_vset_ind),
+            self.core.v_set0 + dv_set,
             0.65 * self.core.v_set0,
-            1.35 * self.core.v_set0,
+            self.core.v_set0 + dv_up_cap,
         )
         z_rst = 0.35 * z_fil + np.sqrt(1.0 - 0.35**2) * rng.normal(0.0, 1.0, size=n_mc)
         if include_d2d:
@@ -977,12 +983,12 @@ class HierarchicalVariabilityV60:
                 np.clip(sig_vr * z_rst + cfg.sigma_ln_vrst_d2d * z_d2d_ox, -0.85, 0.85)
             )
             g_cons_mc = self.core.g_cons * np.exp(
-                np.clip(-sig_gc * z_fil - 0.30 * z_d2d_ox, -1.05, 1.05)
+                np.clip(-sig_gc * z_fil - 0.30 * z_d2d_ox, -0.95, 0.65)
             )
             ghrs_shift = rng.normal(0.0, sig_rearr, size=n_mc) + cfg.sigma_ln_ghrs_d2d * rng.normal(0.0, 1.0, size=n_mc)
         else:
             v_rst_mc = self.core.v_rst0 * np.exp(np.clip(sig_vr * z_rst, -0.75, 0.75))
-            g_cons_mc = self.core.g_cons * np.exp(np.clip(-sig_gc * z_fil, -0.95, 0.95))
+            g_cons_mc = self.core.g_cons * np.exp(np.clip(-sig_gc * z_fil, -0.85, 0.55))
             ghrs_shift = rng.normal(0.0, sig_rearr, size=n_mc)
 
         g_base_mc = np.maximum(
